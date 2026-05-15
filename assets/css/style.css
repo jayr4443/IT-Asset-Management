@@ -1,0 +1,413 @@
+/* --- Sidebar responsive tweak --- */
+.sidebar {
+  transition: width 0.3s ease;
+}
+
+.main-content {
+  transition: margin-left 0.3s ease;
+}
+
+header nav {
+  transition:
+    margin-left 0.3s ease,
+    width 0.3s ease;
+}
+
+/* On small screens, hide sidebar */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+  }
+
+  header nav {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .floating-tabs {
+    margin-left: 220px; /* match sidebar width */
+  }
+}
+
+/* Dashboard cards container for responsiveness */
+.dashboard-cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  justify-content: flex-start;
+}
+
+/* Individual dashboard cards layout */
+.dashboard-card {
+  flex: 1 1 280px;
+  max-width: 320px;
+  box-sizing: border-box;
+  /* Your existing styles (background, border-radius, etc.) remain untouched */
+}
+
+/* Full width cards on very small screens */
+@media (max-width: 480px) {
+  .dashboard-card {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Top nav buttons wrapping */
+header nav .flex.flex-col.sm\:flex-row.items-center.gap-2.sm\:gap-2 {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Force DataTables child row to display */
+table.dataTable tbody > tr.child {
+  display: table-row !important;
+  background-color: #f9fafb; /* tailwind bg-gray-50 */
+}
+
+table.dataTable tbody > tr.child > td {
+  padding: 0.5rem 1rem;
+  border-top: none;
+}
+
+/* .col-condition .flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.col-condition label {
+  flex: 1 1 45%; 
+} */
+
+/* Borrow Modal Container */
+.borrow-modal-container {
+  z-index: 10000 !important;
+}
+
+.borrow-modal-popup {
+  padding: 1.5rem !important;
+  border-radius: 12px !important;
+  max-width: 600px !important;
+  width: 90% !important;
+}
+
+/* Borrow form responsive layout */
+.borrow-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 1rem 0;
+  text-align: left;
+}
+
+/* Full-width elements */
+.borrow-form .full {
+  grid-column: 1 / -1;
+}
+
+/* Form groups */
+.borrow-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Labels */
+.borrow-form label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #374151;
+  text-align: left;
+}
+
+/* Input fields styling */
+.borrow-form .swal2-input,
+.borrow-form .swal2-textarea {
+  width: 100% !important;
+  box-sizing: border-box;
+  font-size: 0.9rem;
+  padding: 0.625rem 0.875rem !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  transition: all 0.2s ease !important;
+  margin: 0 !important;
+}
+
+.borrow-form .swal2-input:focus,
+.borrow-form .swal2-textarea:focus {
+  border-color: #3b82f6 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.borrow-form .swal2-textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+/* Date inputs specific styling */
+.borrow-form input[type="date"] {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.borrow-form input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: opacity(0.6);
+  transition: filter 0.2s;
+}
+
+.borrow-form input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  filter: opacity(1);
+}
+
+/* Custom button styling */
+.btn-confirm-borrow {
+  background-color: #3b82f6 !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 0.625rem 1.5rem !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-confirm-borrow:hover {
+  background-color: #2563eb !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+}
+
+.btn-cancel-borrow {
+  background-color: #6b7280 !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 0.625rem 1.5rem !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-cancel-borrow:hover {
+  background-color: #4b5563 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3) !important;
+}
+
+/* Validation message styling */
+.swal2-validation-message {
+  background-color: #fef2f2 !important;
+  border: 1px solid #fecaca !important;
+  color: #991b1b !important;
+  border-radius: 6px !important;
+  padding: 0.75rem !important;
+  font-size: 0.875rem !important;
+}
+
+/* Tablet breakpoint */
+@media (max-width: 768px) {
+  .borrow-modal-popup {
+    width: 95% !important;
+    padding: 1.25rem !important;
+  }
+
+  .borrow-form {
+    gap: 14px;
+  }
+
+  .borrow-form label {
+    font-size: 0.825rem;
+  }
+
+  .borrow-form .swal2-input,
+  .borrow-form .swal2-textarea {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem !important;
+  }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 576px) {
+  .borrow-modal-popup {
+    width: 100% !important;
+    padding: 1rem !important;
+    margin: 0.5rem !important;
+  }
+
+  .borrow-form {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 0.75rem 0;
+  }
+
+  .borrow-form label {
+    font-size: 0.8rem;
+  }
+
+  .borrow-form .swal2-input,
+  .borrow-form .swal2-textarea {
+    font-size: 0.85rem;
+    padding: 0.5rem !important;
+  }
+
+  .borrow-form .swal2-textarea {
+    min-height: 70px;
+  }
+
+  .btn-confirm-borrow,
+  .btn-cancel-borrow {
+    padding: 0.5rem 1.25rem !important;
+    font-size: 0.875rem !important;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 380px) {
+  .borrow-modal-popup {
+    padding: 0.75rem !important;
+  }
+
+  .borrow-form {
+    gap: 10px;
+  }
+
+  .borrow-form label {
+    font-size: 0.75rem;
+    margin-bottom: 2px;
+  }
+
+  .btn-confirm-borrow,
+  .btn-cancel-borrow {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+/* Hide Choose button in Specs mode */
+#selectModal.specs-mode .btnChoose {
+  display: none !important;
+}
+
+/* Make both tables look like a proper grid */
+#dataModalTable,
+#modalAssetTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#dataModalTable th,
+#dataModalTable td,
+#modalAssetTable th,
+#modalAssetTable td {
+  border: 1px solid #e2e8f0; /* light gray border */
+  padding: 8px 12px;
+  text-align: left;
+}
+
+#dataModalTable th,
+#modalAssetTable th {
+  background-color: #f3f4f6; /* light gray header */
+  color: #374151; /* dark gray text */
+  font-weight: 600;
+}
+
+#dataModalTable tr:nth-child(even),
+#modalAssetTable tr:nth-child(even) {
+  background-color: #f9fafb; /* striped rows */
+}
+
+/* 
+#dataModalTable tr:hover,
+#modalAssetTable tr:hover {
+  background-color: #e5e7eb; 
+  cursor: pointer;
+} */
+
+/* #assetsTable th,
+#assetsTable td {
+  white-space: nowrap; 
+}
+
+@media (max-width: 768px) {
+  #assetsTable .filter-dropdown {
+    width: 100% !important;
+    margin-bottom: 0.5rem;
+  }
+
+  #assetsTable td.col-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+} */
+
+.select2-container .select2-selection--single {
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.select2-selection__arrow {
+  height: 40px;
+}
+
+/* ===== Circular Progress ===== */
+.progress-ring {
+  width: 90px;
+  height: 90px;
+  position: relative;
+}
+
+.progress-ring svg {
+  transform: rotate(-90deg);
+}
+
+.progress-ring circle {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.progress-ring .bg {
+  stroke: #e5e7eb; /* gray-200 */
+}
+
+.progress-ring .progress {
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+.progress-ring .label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+#reportPreviewModal > div:hover {
+  transform: scale(1.02);
+}
+
+#reportPreviewContent::-webkit-scrollbar {
+  width: 6px;
+}
+#reportPreviewContent::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+
+
+

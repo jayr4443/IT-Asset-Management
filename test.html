@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Notification Test</title>
+  </head>
+  <body>
+    <button id="notifyBtn">Test Notification</button>
+
+    <script>
+      document
+        .getElementById("notifyBtn")
+        .addEventListener("click", function () {
+          console.log("Notification button clicked");
+          if (!("Notification" in window)) {
+            alert("This browser does not support notifications.");
+            return;
+          }
+
+          if (Notification.permission === "granted") {
+            showNotification();
+          } else if (Notification.permission !== "denied") {
+            Notification.requestPermission().then(function (permission) {
+              if (permission === "granted") {
+                showNotification();
+              } else {
+                alert("Permission denied.");
+              }
+            });
+          } else {
+            alert(
+              "Notifications are blocked. Enable them in browser settings.",
+            );
+          }
+
+          function showNotification() {
+            const notification = new Notification("ITAMS Notification", {
+              body: "Login Successful!",
+              icon: "https://cdn-icons-png.flaticon.com/512/1827/1827392.png",
+            });
+
+            notification.onclick = function () {
+              window.focus();
+              alert("Notification clicked!");
+            };
+          }
+        });
+    </script>
+  </body>
+</html>

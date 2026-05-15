@@ -1,0 +1,10 @@
+RewriteEngine On
+RewriteBase /ITAMS/
+
+# ✅ Route login.php at root to the real file
+
+RewriteRule ^login\.php$ pages/user/login.php [L]
+
+# ✅ Route login.account to login.php (loads same page)
+
+RewriteRule ^login\.account$ pages/user/login.php [L]

@@ -1,0 +1,85 @@
+/* Animation for modal */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Custom scrollbar for modal */
+#addAssetModal > div {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+#addAssetModal > div::-webkit-scrollbar {
+  width: 8px;
+}
+
+#addAssetModal > div::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+#addAssetModal > div::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+#addAssetModal > div::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Ensure tables inside modal are fully responsive */
+#selectModal .table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent table header stacking in small screens */
+#selectModal table th,
+#selectModal table td {
+  white-space: nowrap;
+}
+
+/* Fix modal width for small devices */
+@media (max-width: 768px) {
+  #selectModal .modal-dialog {
+    max-width: 95% !important;
+    margin: 0 auto;
+  }
+}
+
+#tblProcessorTable td:first-child,
+#tblProcessorTable th:first-child,
+#tblGPUTable td:first-child,
+#tblGPUTable th:first-child,
+#tblRAMTable td:first-child,
+#tblRAMTable th:first-child,
+#tblSSDTable td:first-child,
+#tblSSDTable th:first-child,
+#tblHDDTable td:first-child,
+#tblHDDTable th:first-child,
+#tblSoftwareAppTable td:first-child,
+#tblSoftwareAppTable th:first-child,
+#tblVendorTable td:first-child,
+#tblVendorTable th:first-child,
+#tblEmployeeTable td:first-child,
+#tblEmployeeTable th:first-child {
+  display: none !important;
+}
+
+/* Hide FIRST column (ID) of ALL dynamic tables */
+table[id$="Table"] th:first-child,
+table[id$="Table"] td:first-child {
+  display: none !important;
+}
