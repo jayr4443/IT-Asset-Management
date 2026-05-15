@@ -1,34 +1,34 @@
-<?php
-header('Content-Type: text/plain');
 
-// Enable errors
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+// header('Content-Type: text/plain');
 
-$api_key = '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';
-$model = 'gpt2';
+// // Enable errors
+// ini_set('display_errors', 1);
+// ini_set('display_startup_errors', 1);
+// error_reporting(E_ALL);
 
-$ch = curl_init("https://api-inference.huggingface.co/models/$model");
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Authorization: Bearer $api_key",
-    "Content-Type: application/json"
-]);
+// $api_key = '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';
+// $model = 'gpt2';
 
-// Example input
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-    "inputs" => "Hello AI",
-    "options" => ["use_cache" => false]
-]));
+// $ch = curl_init("https://api-inference.huggingface.co/models/$model");
+// curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+// curl_setopt($ch, CURLOPT_HTTPHEADER, [
+//     "Authorization: Bearer $api_key",
+//     "Content-Type: application/json"
+// ]);
 
-$result = curl_exec($ch);
+// // Example input
+// curl_setopt($ch, CURLOPT_POST, true);
+// curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
+//     "inputs" => "Hello AI",
+//     "options" => ["use_cache" => false]
+// ]));
 
-if ($result === false) {
-    echo "Curl error: " . curl_error($ch);
-} else {
-    echo $result;
-}
+// $result = curl_exec($ch);
 
-curl_close($ch);
+// if ($result === false) {
+//     echo "Curl error: " . curl_error($ch);
+// } else {
+//     echo $result;
+// }
+
+// curl_close($ch);
